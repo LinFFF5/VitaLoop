@@ -1,0 +1,331 @@
+:root {
+  /* 健康主色：森林绿 */
+  --el-color-primary: #1F7A61;
+  --el-color-primary-light-3: #4D9883;
+  --el-color-primary-light-5: #7AB4A3;
+  --el-color-primary-light-7: #B2D5CA;
+  --el-color-primary-light-8: #CEE5DD;
+  --el-color-primary-light-9: #EAF5F1;
+  --el-color-primary-dark-2: #17604C;
+
+  --app-primary: #1F7A61;
+  --app-primary-bright: #2E9B7B;
+  --app-primary-deep: #134236;
+  --app-primary-soft: #EAF5F1;
+
+  /* 活力暖橘：运动消耗 / 燃脂 / 连续打卡 / 重点提示 */
+  --app-accent: #E87A3E;
+  --app-accent-light: #F39C6B;
+  --app-accent-soft: #FFF3EB;
+  --app-accent-border: #F6DAC8;
+
+  /* 数据辅助色：清澈海蓝 */
+  --app-blue: #3A7CA5;
+  --app-blue-soft: #EDF4F8;
+
+  /* 降饱和语义色 */
+  --el-color-success: #2C8468;
+  --el-color-success-light-3: #5CA28B;
+  --el-color-success-light-5: #88BEA9;
+  --el-color-success-light-7: #B8D9CE;
+  --el-color-success-light-8: #D1E7DF;
+  --el-color-success-light-9: #EAF5F1;
+  --el-color-success-dark-2: #226A53;
+
+  --el-color-warning: #C9822B;
+  --el-color-warning-light-3: #D8A15E;
+  --el-color-warning-light-5: #E4BD8E;
+  --el-color-warning-light-7: #F0D9BD;
+  --el-color-warning-light-8: #F6E8D6;
+  --el-color-warning-light-9: #FCF6EC;
+  --el-color-warning-dark-2: #A6691F;
+
+  --el-color-danger: #C05252;
+  --el-color-danger-light-3: #D07A7A;
+  --el-color-danger-light-5: #DEA1A1;
+  --el-color-danger-light-7: #ECC6C6;
+  --el-color-danger-light-8: #F4DBDB;
+  --el-color-danger-light-9: #FDF3F3;
+  --el-color-danger-dark-2: #9C3E3E;
+
+  --el-color-info: #62726B;
+  --el-color-info-light-3: #86948E;
+  --el-color-info-light-5: #A9B4AF;
+  --el-color-info-light-7: #CCD3D0;
+  --el-color-info-light-8: #DEE3E1;
+  --el-color-info-light-9: #F2F5F4;
+  --el-color-info-dark-2: #4D5A54;
+
+  /* 中性表面与边界 */
+  --app-bg: #F3F6F4;
+  --app-surface: #FFFFFF;
+  --app-surface-muted: #F7FAF8;
+  --app-sidebar-bg: #FBFDFC;
+  --app-border: #E4EAE6;
+  --app-text: #1B2A24;
+  --app-text-secondary: #55665F;
+  --app-text-muted: #7F8F88;
+
+  /* 营养素数据色 */
+  --macro-carb: #3A7CA5;
+  --macro-protein: #1F7A61;
+  --macro-fat: #E87A3E;
+
+  --el-border-radius-base: 8px;
+  --el-border-color: #DDE4DF;
+  --el-border-color-light: #E4EAE6;
+  --el-border-color-lighter: #EDF1EE;
+  --el-text-color-primary: #1B2A24;
+  --el-text-color-regular: #384841;
+  --el-text-color-secondary: #62726B;
+  --el-bg-color-page: #F3F6F4;
+  --el-fill-color-light: #F3F6F4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 统一卡片与微浮升交互 */
+.el-card {
+  border-color: var(--app-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(19, 66, 54, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.page-wrap .el-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(19, 66, 54, 0.07);
+  border-color: #D4DFD9;
+}
+
+/* 时间线内嵌卡片避免抖动过大 */
+.el-timeline .el-card:hover {
+  transform: translateY(-1px);
+}
+
+.el-card__header {
+  border-bottom-color: var(--app-border);
+  padding: 14px 18px;
+  color: var(--app-text);
+}
+
+.el-card__body {
+  padding: 16px 18px;
+}
+
+/* 进度条平滑过渡 */
+.el-progress-bar__inner {
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* 表格柔和化 */
+.el-table {
+  --el-table-header-bg-color: var(--app-surface-muted);
+  --el-table-header-text-color: #51615B;
+  --el-table-row-hover-bg-color: #F3F8F5;
+  --el-table-border-color: #EDF1EE;
+  font-variant-numeric: tabular-nums;
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+}
+
+/* 高风险学员行：左侧细砖红竖条 + 极浅粉底 */
+.el-table .risk-row-high > td.el-table__cell {
+  background-color: #FDF5F5 !important;
+}
+.el-table .risk-row-high:hover > td.el-table__cell {
+  background-color: #F9ECEC !important;
+}
+.el-table .risk-row-high > td.el-table__cell:first-child {
+  box-shadow: inset 3px 0 0 #C85A5A;
+}
+
+/* 深森林绿渐变 Hero 主卡 */
+.hero-dark-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #134236 0%, #1F7A61 62%, #2E9B7B 100%);
+  box-shadow: 0 10px 26px rgba(19, 66, 54, 0.16);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+.hero-dark-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(232, 122, 62, 0.18), transparent 40%),
+    radial-gradient(circle at 12% 95%, rgba(255, 255, 255, 0.10), transparent 45%);
+}
+.hero-dark-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(19, 66, 54, 0.20);
+}
+
+/* 通用圆角浅色图标底托 */
+.icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+.icon-badge.is-green {
+  background: #EAF5F1;
+  color: #1F7A61;
+}
+.icon-badge.is-orange {
+  background: #FFF3EB;
+  color: #E87A3E;
+}
+.icon-badge.is-blue {
+  background: #EDF4F8;
+  color: #3A7CA5;
+}
+.icon-badge.is-danger {
+  background: #FDF3F3;
+  color: #C05252;
+}
+.icon-badge.is-purple {
+  background: #F3EFFA;
+  color: #6B5B95;
+}
+.icon-badge.is-amber {
+  background: #FFF6E5;
+  color: #C9822B;
+}
+
+/* 数值等宽对齐 */
+.tabular,
+.kpi-value,
+.kpi-val,
+.cal-summary,
+.el-progress__text,
+.el-input-number,
+.el-tag {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 点击式 info 图标按钮 */
+.info-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #D3DBD6;
+  background: #FFFFFF;
+  color: #6A7B74;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.16s, border-color 0.16s, background 0.16s;
+}
+.info-icon-btn:hover {
+  color: #1F7A61;
+  border-color: #96C4B5;
+  background: #EAF5F1;
+}
+
+/* 紧凑低调信息条 */
+.quiet-info-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #F7FAF8;
+  border: 1px solid var(--app-border);
+  font-size: 12.5px;
+  color: var(--app-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.quiet-info-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.quiet-info-item strong {
+  color: var(--app-text);
+  font-weight: 600;
+}
+.quiet-info-item.is-warn strong {
+  color: #C05252;
+}
+.quiet-sep {
+  color: #CDD6D1;
+}
+
+/* 低调跳转校准链接 */
+.subtle-link {
+  font-size: 13px;
+  color: #1F7A61;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.subtle-link:hover {
+  color: #17604C;
+  text-decoration: underline;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.popover-copy {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #384841;
+}
+
+/* 通用 KPI 网格 */
+.kpi-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.kpi-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 1120px) {
+  .kpi-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .kpi-grid-4,
+  .kpi-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
